@@ -14,8 +14,8 @@ readme = "README.md"
 requires-python = ">=3.8"
 
 dependencies = [
-    # egl probe: canonical repo
-    "hf-egl-probe @ git+https://github.com/huggingface/egl_probe.git#egg=hf-egl-probe",
+    # egl probe: canonical repo (harmonized name)
+    "egl_probe @ git+https://github.com/huggingface/egl_probe.git#egg=egl_probe",
 
     # core runtime / reproducible pins
     "hydra-core>=1.2,<1.4",
@@ -34,10 +34,17 @@ dependencies = [
     "opencv-python",
     "wandb",
 
-    # gym: compatible range
-    "gymnasium >= 0.29.0",
-    "mujoco>=3.0.0",
+    # gym: compatible range (harmonized with requirements.txt)
+    "gym>=0.25,<0.27",
     "future>=0.18.2",
+
+    # Only in pyproject.toml
+    "mujoco>=3.0.0",
+
+    # From requirements.txt
+    "usd-core>=25.5",
+    "wand",
+    "scikit-image",
 ]
 
 [project.urls]
